@@ -1,3 +1,4 @@
+// navigate controls a local Chrome
 package main
 
 import (
