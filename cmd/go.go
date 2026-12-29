@@ -5,6 +5,7 @@ import (
 	"errors"
 
 	"github.com/chromedp/chromedp"
+	"github.com/chromedp/chromedp/remote"
 	"github.com/spf13/cobra"
 )
 
@@ -23,7 +24,7 @@ func goRunner(cmd *cobra.Command, args []string) error {
 	}
 	url := args[0]
 
-	allocatorContext, _ := chromedp.NewRemoteAllocator(context.Background(), ws)
+	allocatorContext, _ := remote.NewAllocator(context.Background(), ws)
 	ctx, _ := chromedp.NewContext(allocatorContext)
 
 	tabs, err := chromedp.Targets(ctx)
@@ -39,7 +40,7 @@ func goRunner(cmd *cobra.Command, args []string) error {
 		chromedp.WithTargetID(tabs[0].TargetID),
 	)
 
-	return chromedp.Run(tabCtx, chromedp.Navigate(url))
+	return chromedp.Do(tabCtx, chromedp.Navigate(url))
 }
 
 var goCmd = &cobra.Command{
